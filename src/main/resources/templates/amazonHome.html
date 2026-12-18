@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Catagories</title>
+
+```
+<style>
+    .card {
+        border: 1px solid #ccc;
+        padding: 15px;
+        width: 250px;
+        margin: 10px;
+        display: inline-block;
+    }
+
+    img {
+        width: 200px;
+        height: 150px;
+        object-fit: cover;
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<h1>Our Catagories</h1>
+
+<div th:each="catagory : ${catagories}" >
+
+<a th:href="@{/product/catagory/{id}(id=${catagory.catagory_id})}">
+
+
+<img th:src="@{${catagory.imageUrl}}"
+     width="200"
+     height="150">
+
+
+<h2 th:text="${catagory.name}">
+    Category Name
+</h2>
+
+
+<p th:text="${catagory.description}">
+    Description
+</p>
+
+
+</div>
+
+</body>
+
+</html>

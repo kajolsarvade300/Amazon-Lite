@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Catagory</title>
+</head>
+
+<body>
+
+
+<h2>Add Catagory</h2>
+
+<form th:action="@{/catagoryHome/save}"
+      method="post"
+      th:object="${catagory}">
+
+    <label>Catagory Name:</label>
+    <input type="text"
+           th:field="*{name}"
+           placeholder="Enter catagory name"
+           required>
+
+    <br><br>
+
+    <label>Description:</label>
+    <textarea th:field="*{description}"
+              placeholder="Enter catagory description">
+    </textarea>
+
+    <br><br>
+
+    <label>Image URL:</label>
+    <input type="text"
+           th:field="*{imageUrl}"
+           placeholder="Enter image URL">
+
+    <br><br>
+
+    <button type="submit">Save Catagory</button>
+
+</form>
+
+
+</body>
+
+</html>

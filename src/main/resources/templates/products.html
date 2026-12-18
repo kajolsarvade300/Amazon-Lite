@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Products</title>
+
+    <style>
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            width: 250px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>Products</h1>
+<div class="card" th:each="product : ${products}">
+
+    <img th:src="@{${product.imageUrl}}" 
+         alt="Product Image">
+
+    <h3 th:text="${product.name}"></h3>
+
+    <p th:text="${product.description}"></p>
+
+    <p class="price">
+        ₹ <span th:text="${product.price}"></span>
+    </p>
+
+    <p>
+        Stock:
+        <span th:text="${product.stock}"></span>
+    </p>
+
+    <form th:action="@{/cart/add/{productId}/{userId}(productId=${product.id},userId=1)}"
+      method="post">
+    <button type="submit">Add to Cart</button>
+</form>
+
+</div>
+
+
+<br><br>
+
+<div style="text-align: center;">
+    <a th:href="@{/cart}">
+        <button>View Cart</button>
+    </a>
+</div>
+
+</body>
+
+</html>
